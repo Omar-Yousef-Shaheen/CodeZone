@@ -1,5 +1,12 @@
 export const services = [
   {
+    title: "Frontend Development",
+    description:
+      "Clean, responsive interfaces implemented with HTML, CSS, JavaScript, and React for marketing, business, and e-commerce pages.",
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    icon: "code",
+  },
+  {
     title: "WordPress & WooCommerce",
     description:
       "Responsive business websites and online stores built or improved with WordPress, WooCommerce, Elementor, and Elementor Pro.",
@@ -12,13 +19,6 @@ export const services = [
       "Shopify storefront implementation and improvements with organized collections, clear product pages, and mobile-ready shopping flows.",
     tags: ["Shopify", "Storefronts", "Responsive UI"],
     icon: "store",
-  },
-  {
-    title: "Frontend Development",
-    description:
-      "Clean, responsive interfaces implemented with HTML, CSS, JavaScript, and React for marketing, business, and e-commerce pages.",
-    tags: ["HTML5", "CSS3", "JavaScript"],
-    icon: "code",
   },
   {
     title: "Website Speed Optimization",

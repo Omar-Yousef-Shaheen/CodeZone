@@ -16,7 +16,7 @@ export default function About() {
       <div className="shell about-grid">
         <div className="about-copy">
           <p className="eyebrow">About Me</p>
-          <h2>Practical development for polished, dependable websites.</h2>
+          <h2>Practical development for <span className="accent-text">polished, dependable</span> websites.</h2>
           <p>{profile.about}</p>
           <div className="strength-grid">
             {strengths.map((strength) => {
@@ -35,7 +35,7 @@ export default function About() {
           <div className="skills-heading">
             <div>
               <p className="mini-label">Core toolkit</p>
-              <h3 id="skills-title">Skills</h3>
+              <h3 id="skills-title">Technical Skills</h3>
             </div>
             <span>{coreSkills.length} focused skills</span>
           </div>

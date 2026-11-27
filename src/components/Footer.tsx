@@ -1,5 +1,6 @@
-import { Mail, MessageCircle } from "lucide-react";
+import { ArrowUp, Mail, MessageCircle } from "lucide-react";
 import { navigationItems } from "../data/navigation";
+import { projects } from "../data/projects";
 import { profile } from "../data/profile";
 import { en } from "../i18n/locales/en";
 import { useI18n } from "../i18n/useI18n";
@@ -7,8 +8,16 @@ import { handleSectionNavigation } from "../utils/sectionNavigation";
 import { ContactIcon } from "./Icon";
 import Logo from "./Logo";
 
-export default function Footer() {
+export default function Footer({ appearance }: { appearance?: "stitch" }) {
   const { dictionary } = useI18n();
+
+  if (appearance === "stitch") return (
+    <footer className="redesign-footer"><div className="shell redesign-footer-inner">
+      <a href="#home" onClick={handleSectionNavigation} className="redesign-wordmark" aria-label="Omar Yousef home">Omar <span>Yousef</span></a>
+      <p>Copyright {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+      <div><a href="#projects" onClick={handleSectionNavigation}>All {projects.length} Projects</a><a className="accent-text" href="#home" onClick={handleSectionNavigation}>Back to top <ArrowUp aria-hidden="true" /></a></div>
+    </div></footer>
+  );
 
   return (
     <footer className="site-footer">

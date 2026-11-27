@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Send } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { profile } from "../data/profile";
@@ -57,7 +57,7 @@ export default function Contact() {
       values.message,
     ].join("\n");
 
-    window.open(`https://wa.me/201141214658?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    window.open(`${profile.whatsappUrl}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -65,7 +65,7 @@ export default function Contact() {
       <div className="shell contact-shell">
         <div className="contact-copy">
           <p className="eyebrow">Contact</p>
-          <h2>Have a website in mind? Let’s talk through the next step.</h2>
+          <h2>Have a website in mind? <span className="accent-text">Let’s talk.</span></h2>
           <p>
             WhatsApp is the fastest way to reach me. You can also email me directly or use the form to prepare a complete project message.
           </p>
@@ -86,6 +86,7 @@ export default function Contact() {
           <p className="availability"><MapPin aria-hidden="true" />{profile.location}</p>
 
           <div className="contact-socials" aria-label="Social profiles">
+            <a href={profile.cvPath} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" /> Download CV</a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Omar Yousef on LinkedIn">
               <ContactIcon name="linkedin" /> LinkedIn
             </a>

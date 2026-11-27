@@ -36,7 +36,7 @@ const getProjectsPerPage = () => {
   return 1;
 };
 
-export default function Projects() {
+export default function Projects({ appearance }: { appearance?: "stitch" }) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
   const [projectsPerPage, setProjectsPerPage] = useState(getProjectsPerPage);
   const [currentPage, setCurrentPage] = useState(0);
@@ -45,6 +45,7 @@ export default function Projects() {
   const filterRefs = useRef<Partial<Record<ProjectFilter, HTMLButtonElement | null>>>({});
   const dragStateRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
+  const requestedPageRef = useRef<number | null>(null);
 
   const filteredProjects = useMemo(() => {
     switch (activeFilter) {
@@ -63,23 +64,23 @@ export default function Projects() {
     }
   }, [activeFilter]);
 
-  const projectPages = useMemo(
-    () =>
-      Array.from({ length: Math.ceil(filteredProjects.length / projectsPerPage) }, (_, pageIndex) =>
-        filteredProjects.slice(pageIndex * projectsPerPage, (pageIndex + 1) * projectsPerPage),
-      ),
-    [filteredProjects, projectsPerPage],
-  );
+  // Individual slides keep previews, dragging and arrows on the same one-card model.
+  const projectPages = useMemo(() => filteredProjects.map(project => [project]), [filteredProjects]);
+  const lastPage = Math.max(0, filteredProjects.length - projectsPerPage);
 
   const scrollToPage = useCallback((pageIndex: number, behavior?: ScrollBehavior) => {
     const targetPage = pageRefs.current[pageIndex];
-    if (!targetPage) return;
+    const track = trackRef.current;
+    if (!targetPage || !track) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    targetPage.scrollIntoView({
-      behavior: behavior ?? (prefersReducedMotion ? "auto" : "smooth"),
-      block: "nearest",
-      inline: "start",
+    const isRtl = window.getComputedStyle(track).direction === "rtl";
+    const trackRect = track.getBoundingClientRect();
+    const pageRect = targetPage.getBoundingClientRect();
+    requestedPageRef.current = pageIndex;
+    track.scrollTo({
+      left: track.scrollLeft + (isRtl ? pageRect.right - trackRect.right : pageRect.left - trackRect.left),
+      behavior: behavior === "auto" || prefersReducedMotion ? "instant" : behavior ?? "smooth",
     });
     setCurrentPage(pageIndex);
   }, []);
@@ -108,31 +109,32 @@ export default function Projects() {
     const track = trackRef.current;
     if (!track || projectPages.length < 2) return;
 
-    const visibility = new Map<Element, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => visibility.set(entry.target, entry.intersectionRatio));
-
-        let mostVisiblePage = 0;
-        let largestRatio = -1;
-        pageRefs.current.forEach((page, pageIndex) => {
-          if (!page) return;
-          const ratio = visibility.get(page) ?? 0;
-          if (ratio > largestRatio) {
-            largestRatio = ratio;
-            mostVisiblePage = pageIndex;
-          }
-        });
-        setCurrentPage(mostVisiblePage);
-      },
-      { root: track, threshold: [0.25, 0.5, 0.75, 0.9] },
-    );
-
-    pageRefs.current.forEach((page) => {
-      if (page) observer.observe(page);
-    });
-    return () => observer.disconnect();
-  }, [activeFilter, projectsPerPage, projectPages.length]);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (dragStateRef.current?.axis === "horizontal") return;
+      const rtl = getComputedStyle(track).direction === "rtl";
+      const position = Math.abs(track.scrollLeft);
+      const maximum = track.scrollWidth - track.clientWidth;
+      const first = pageRefs.current[0];
+      const second = pageRefs.current[1];
+      const step = first && second ? Math.abs(second.offsetLeft - first.offsetLeft) : track.clientWidth;
+      const next = maximum > 0 && position >= maximum - 2 ? lastPage : Math.min(lastPage, Math.round(position / step));
+      // While a button destination is in flight, rapid presses advance from that destination.
+      if (requestedPageRef.current !== null) {
+        const target = pageRefs.current[requestedPageRef.current];
+        const rect = target?.getBoundingClientRect();
+        const edge = track.getBoundingClientRect();
+        if (rect && Math.abs(rtl ? rect.right - edge.right : rect.left - edge.left) > 2 && position < maximum - 2) return;
+      }
+      requestedPageRef.current = null;
+      setCurrentPage(next);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    track.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(frame); track.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+  }, [activeFilter, projectsPerPage, projectPages.length, lastPage]);
 
   const handleCarouselKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget || projectPages.length < 2) return;
@@ -143,12 +145,12 @@ export default function Projects() {
     if (event.key === "ArrowRight") targetPage = currentPage + (isRtl ? -1 : 1);
     if (event.key === "ArrowLeft") targetPage = currentPage + (isRtl ? 1 : -1);
     if (event.key === "Home") targetPage = 0;
-    if (event.key === "End") targetPage = projectPages.length - 1;
+    if (event.key === "End") targetPage = lastPage;
 
     if (targetPage === null) return;
     event.preventDefault();
     const behavior = event.key === "Home" || event.key === "End" ? "auto" : undefined;
-    scrollToPage(Math.max(0, Math.min(targetPage, projectPages.length - 1)), behavior);
+    scrollToPage(Math.max(0, Math.min(targetPage, lastPage)), behavior);
   };
 
   const handleFilterChange = (filter: ProjectFilter) => {
@@ -168,6 +170,7 @@ export default function Projects() {
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || projectPages.length < 2) return;
+    requestedPageRef.current = null;
     dragStateRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -196,8 +199,7 @@ export default function Projects() {
     }
 
     event.preventDefault();
-    const isRtl = window.getComputedStyle(event.currentTarget).direction === "rtl";
-    event.currentTarget.scrollLeft = dragState.startScrollLeft - deltaX * (isRtl ? -1 : 1);
+    event.currentTarget.scrollLeft = dragState.startScrollLeft - deltaX;
   };
 
   const finishPointerDrag = (event: ReactPointerEvent<HTMLDivElement>, cancelled = false) => {
@@ -214,7 +216,7 @@ export default function Projects() {
       const isRtl = window.getComputedStyle(event.currentTarget).direction === "rtl";
       const movedTowardNext = isRtl ? deltaX > 0 : deltaX < 0;
       const pageDelta = cancelled || Math.abs(deltaX) < 32 ? 0 : movedTowardNext ? 1 : -1;
-      const targetPage = Math.max(0, Math.min(dragState.startPage + pageDelta, projectPages.length - 1));
+      const targetPage = Math.max(0, Math.min(dragState.startPage + pageDelta, lastPage));
       suppressClickRef.current = true;
       window.setTimeout(() => {
         suppressClickRef.current = false;
@@ -231,10 +233,10 @@ export default function Projects() {
     event.stopPropagation();
   };
 
-  const visibleStart = filteredProjects.length === 0 ? 0 : currentPage * projectsPerPage + 1;
-  const visibleEnd = Math.min((currentPage + 1) * projectsPerPage, filteredProjects.length);
+  const visibleStart = filteredProjects.length === 0 ? 0 : currentPage + 1;
+  const visibleEnd = Math.min(currentPage + projectsPerPage, filteredProjects.length);
   const isAtStart = currentPage === 0;
-  const isAtEnd = currentPage >= projectPages.length - 1;
+  const isAtEnd = currentPage >= lastPage;
   const counterText = projectsPerPage === 1 || visibleStart === visibleEnd
     ? `${visibleStart} of ${filteredProjects.length} projects`
     : `${visibleStart}\u2013${visibleEnd} of ${filteredProjects.length} projects`;
@@ -243,8 +245,9 @@ export default function Projects() {
     <section id="projects" className="section">
       <div className="shell">
         <SectionTitle
-          eyebrow="Projects"
-          title="Websites built and improved across different industries."
+          eyebrow="Selected Work"
+          title="Websites & stores in production."
+          accent="in production."
           description={`Browse all ${projects.length} projects by platform or role. Every project remains available here on the same page.`}
         />
 
@@ -316,12 +319,12 @@ export default function Projects() {
               onClickCapture={handleClickCapture}
             >
               {projectPages.map((page, pageIndex) => {
-                const pageStart = pageIndex * projectsPerPage + 1;
-                const pageEnd = Math.min((pageIndex + 1) * projectsPerPage, filteredProjects.length);
+                const pageStart = pageIndex + 1;
+                const pageEnd = Math.min(pageIndex + 1, filteredProjects.length);
 
                 return (
                   <div
-                    key={`${activeFilter}-${pageIndex}`}
+                    key={page[0].id}
                     ref={(element) => {
                       pageRefs.current[pageIndex] = element;
                     }}
@@ -331,12 +334,12 @@ export default function Projects() {
                     aria-label={pageStart === pageEnd
                       ? `Project ${pageStart} of ${filteredProjects.length}`
                       : `Projects ${pageStart}\u2013${pageEnd} of ${filteredProjects.length}`}
-                    aria-hidden={pageIndex !== currentPage}
-                    inert={pageIndex !== currentPage}
+                    aria-hidden={pageIndex < currentPage || pageIndex > currentPage + projectsPerPage}
+                    inert={pageIndex < currentPage || pageIndex > currentPage + projectsPerPage}
                   >
                     {page.map((project) => (
-                      <div className="project-carousel-item" key={project.title}>
-                        <ProjectCard project={project} />
+                      <div className="project-carousel-item" key={project.id}>
+                        <ProjectCard project={project} appearance={appearance} />
                       </div>
                     ))}
                   </div>

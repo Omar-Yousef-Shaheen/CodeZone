@@ -8,7 +8,8 @@ export default function Process() {
       <div className="shell">
         <SectionTitle
           eyebrow="Process"
-          title="A clear workflow from first conversation to launch."
+          title="Discovery to launch."
+          accent="launch."
           description="A practical four-stage process that works for direct clients, e-commerce brands, and agency collaboration."
         />
         <ol className="process-grid">

@@ -1342,11 +1342,12 @@ html[lang="ar"] .studio-hero-button {
   overscroll-behavior-inline: contain;
   scroll-snap-type: inline mandatory;
   scrollbar-width: none;
-  touch-action: pan-x pan-y;
+  touch-action: pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
 }
 
 .project-carousel-track.is-dragging {
+  scroll-behavior: auto;
   cursor: grabbing;
   scroll-snap-type: none;
   user-select: none;
@@ -1381,6 +1382,11 @@ html[lang="ar"] .studio-hero-button {
   background: white;
   box-shadow: var(--shadow-sm);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.project-card:focus-visible {
+  outline: 3px solid var(--teal-600);
+  outline-offset: 3px;
 }
 
 .project-card:hover {
@@ -2339,7 +2345,7 @@ html[lang="ar"] .studio-hero-button {
 
 
   .strength-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .skills-panel,
@@ -2879,7 +2885,7 @@ html[lang="ar"] .studio-hero-button {
   }
 
   .project-card {
-    min-height: 430px;
+    min-height: 0;
     border-radius: 14px;
   }
 
@@ -2925,6 +2931,7 @@ html[lang="ar"] .studio-hero-button {
   }
 
   .project-cta {
+    margin-top: 0;
     min-height: 44px;
     padding: 9px 12px;
     font-family: var(--font-display);
@@ -3125,7 +3132,6 @@ html[lang="ar"] .studio-hero-button {
     grid-column: auto;
   }
 
-  .strength-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }

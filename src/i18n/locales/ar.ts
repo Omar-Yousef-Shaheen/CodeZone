@@ -51,7 +51,7 @@ export const ar = {
     metrics: [
       { value: "50+", label: "موقع ومتجر تم بناؤه وتطويره" },
       { value: "30+", label: "عميل وعلامة تجارية تم دعمهم" },
-      { value: "2+", label: "سنوات من الخبرة" },
+      { value: "3+", label: "سنوات من الخبرة" },
     ],
   },
   trustedBrands: {

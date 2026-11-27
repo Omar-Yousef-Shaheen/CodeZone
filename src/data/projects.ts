@@ -1,5 +1,14 @@
+import mecoImage from "../assets/images/projects/meco-mecoksa-com.webp";
+import tec_nation_group_technation_eg_comImage from "../assets/images/projects/tec-nation-group-technation-eg-com.webp";
+import de_valeur_devaleur_eg_comImage from "../assets/images/projects/de-valeur-devaleur-eg-com.webp";
+import gizay_gizay_noImage from "../assets/images/projects/gizay-gizay-no.webp";
+import sard_sardsa_comImage from "../assets/images/projects/sard-sardsa-com.webp";
 import sevenskeImage from "../assets/images/projects/sevenske-com.png";
 import zadeenImage from "../assets/images/projects/zaiden-com.png";
+import thinkPinkImage from "../assets/images/projects/think-pink-com.jpg";
+import aroBeautyImage from "../assets/images/projects/arobeauty-com.jpg";
+import lazyLamaImage from "../assets/images/projects/lazylamaeg-com.jpg";
+import yasyaImage from "../assets/images/projects/yasya-eg.-om.jpg";
 
 const projectImages = import.meta.glob("../assets/images/project-thumbnails/*.jpg", {
   eager: true,
@@ -7,6 +16,15 @@ const projectImages = import.meta.glob("../assets/images/project-thumbnails/*.jp
 }) as Record<string, string>;
 
 const supplementalProjectImages: Record<string, string> = {
+  "meco-mecoksa-com.webp": mecoImage,
+  "tec-nation-group-technation-eg-com.webp": tec_nation_group_technation_eg_comImage,
+  "de-valeur-devaleur-eg-com.webp": de_valeur_devaleur_eg_comImage,
+  "gizay-gizay-no.webp": gizay_gizay_noImage,
+  "sard-sardsa-com.webp": sard_sardsa_comImage,
+  "think-pink-com.jpg": thinkPinkImage,
+  "arobeauty-com.jpg": aroBeautyImage,
+  "lazylamaeg-com.jpg": lazyLamaImage,
+  "yasya-eg.-om.jpg": yasyaImage,
   "sevenske-com.png": sevenskeImage,
   "zaiden-com.png": zadeenImage,
 };
@@ -18,7 +36,7 @@ export type ProjectCategory =
   | "development-improvements";
 export type ProjectPlatform = "WordPress / WooCommerce" | "Shopify";
 export type ProjectRole = "Full Build" | "Development & Improvements";
-export type ProjectSiteType = "Ecommerce" | "Portfolio Website";
+export type ProjectSiteType = "Ecommerce" | "Portfolio Website" | "Business Website";
 export type ProjectSource =
   | "CZ Pixel Project"
   | "Direct Freelance Project"
@@ -31,6 +49,7 @@ export type LocalizedProjectText = {
 };
 
 export type Project = {
+  readonly id: string;
   title: string;
   description: string;
   image: string;
@@ -51,8 +70,9 @@ export type Project = {
 
 type ProjectSeed = Omit<
   Project,
-  "image" | "role" | "source" | "siteType" | "projectType" | "contribution"
+  "id" | "image" | "role" | "source" | "siteType" | "projectType" | "contribution"
 > & {
+  id?: string;
   imageFile: string;
   role?: ProjectRole;
   siteType?: ProjectSiteType;
@@ -90,6 +110,108 @@ const tawasolProjects = new Set(["SquaresDev", "Tawasol 365", "Ventures Business
 const czPixelProjects = new Set(["KGS Hospital", "Abu Rwes", "Ziara Online", "Kaza Moda"]);
 
 const projectSeeds: ProjectSeed[] = [
+  {
+    "id": "meco-mecoksa-com",
+    "title": "MECO",
+    "description": "An engineering consultancy website presenting design, supervision, and licensing services in Riyadh.",
+    "imageFile": "meco-mecoksa-com.webp",
+    "liveDemoUrl": "https://mecoksa.com/",
+    "category": "wordpress-woocommerce",
+    "platform": "WordPress / WooCommerce",
+    "siteType": "Business Website",
+    "role": "Full Build",
+    "inferMissingMetadata": false,
+    "localizedPlatformLabel": {
+      "en": "WordPress",
+      "ar": "WordPress"
+    }
+  },
+
+  {
+    "id": "tec-nation-group-technation-eg-com",
+    "title": "TEC Nation Group",
+    "description": "A construction and fit-out company website with service information, a portfolio, and meeting enquiries.",
+    "imageFile": "tec-nation-group-technation-eg-com.webp",
+    "liveDemoUrl": "https://technation-eg.com/",
+    "category": "wordpress-woocommerce",
+    "platform": "WordPress / WooCommerce",
+    "siteType": "Business Website",
+    "inferMissingMetadata": false,
+    "localizedPlatformLabel": {
+      "en": "WordPress",
+      "ar": "WordPress"
+    }
+  },
+  {
+    "id": "de-valeur-devaleur-eg-com",
+    "title": "DE VALEUR",
+    "description": "A Shopify storefront presenting handcrafted ceramics, product collections, and shopping links.",
+    "imageFile": "de-valeur-devaleur-eg-com.webp",
+    "liveDemoUrl": "https://devaleur-eg.com/?pb=0",
+    "category": "shopify",
+    "platform": "Shopify",
+    "siteType": "Ecommerce",
+    "inferMissingMetadata": false
+  },
+  {
+    "id": "gizay-gizay-no",
+    "title": "GIZAY",
+    "description": "A Shopify store presenting Egyptian cotton home textiles, brand information, and product browsing.",
+    "imageFile": "gizay-gizay-no.webp",
+    "liveDemoUrl": "https://gizay.no/?pb=0",
+    "category": "shopify",
+    "platform": "Shopify",
+    "siteType": "Ecommerce",
+    "inferMissingMetadata": false
+  },
+  {
+    "id": "sard-sardsa-com",
+    "title": "SARD",
+    "description": "A company website presenting integrated finishing services, real estate development, and project information.",
+    "imageFile": "sard-sardsa-com.webp",
+    "liveDemoUrl": "https://sardsa.com/",
+    "category": "wordpress-woocommerce",
+    "platform": "WordPress / WooCommerce",
+    "siteType": "Business Website",
+    "inferMissingMetadata": false,
+    "localizedPlatformLabel": {
+      "en": "WordPress",
+      "ar": "WordPress"
+    }
+  },
+  {
+    title: "Yasya EG",
+    description: "A modest-fashion Shopify storefront presenting clothing collections through campaign imagery and clear paths to explore the catalog.",
+    imageFile: "yasya-eg.-om.jpg",
+    liveDemoUrl: "https://yasya-eg.com/",
+    category: "shopify",
+    platform: "Shopify",
+    role: "Full Build",
+    source: "CZ Pixel Project",
+    inferMissingMetadata: false,
+  },
+  {
+    title: "Lazy Lama EG",
+    description: "A Shopify clothing store with a comfort-focused presentation, lifestyle photography, and collection browsing centered on everyday wear.",
+    imageFile: "lazylamaeg-com.jpg",
+    liveDemoUrl: "https://lazylamaeg.com/",
+    category: "shopify",
+    platform: "Shopify",
+    role: "Full Build",
+    source: "CZ Pixel Project",
+    inferMissingMetadata: false,
+  },
+  {
+    title: "Think Pink",
+    description: "A beauty Shopify storefront with vibrant campaign visuals, prominent new arrivals, and product collections focused on beauty essentials.",
+    imageFile: "think-pink-com.jpg",
+    liveDemoUrl: "https://thinkpinkeg.com/",
+    category: "shopify",
+    platform: "Shopify",
+    role: "Full Build",
+    source: "CZ Pixel Project",
+    inferMissingMetadata: false,
+  },
   {
     title: "KGS Hospital",
     description: "Complete WordPress website development from planning to launch, including website structure, responsive implementation, and performance optimization.",
@@ -189,7 +311,7 @@ const projectSeeds: ProjectSeed[] = [
       en: "A Shopify beauty and hair-care store.",
       ar: "متجر شوبيفاي متخصص في منتجات العناية والجمال والشعر.",
     },
-    imageFile: "arobeauty.jpg",
+    imageFile: "arobeauty-com.jpg",
     liveDemoUrl: "https://arobeauty.site/",
     category: "shopify",
     platform: "Shopify",
@@ -197,6 +319,8 @@ const projectSeeds: ProjectSeed[] = [
       en: "Shopify",
       ar: "شوبيفاي",
     },
+    role: "Full Build",
+    source: "CZ Pixel Project",
     inferMissingMetadata: false,
   },
   {
@@ -601,6 +725,8 @@ const projectSeeds: ProjectSeed[] = [
 ];
 
 const normalizedProjectTitles = new Set<string>();
+const projectIds = new Set<string>();
+const projectDomains = new Set<string>();
 
 export const projects: Project[] = projectSeeds.map((projectSeed) => {
   const { imageFile, inferMissingMetadata = true, ...project } = projectSeed;
@@ -610,11 +736,19 @@ export const projects: Project[] = projectSeeds.map((projectSeed) => {
   }
   normalizedProjectTitles.add(normalizedTitle);
 
+  const destination = new URL(project.liveDemoUrl);
+  const domain = destination.hostname.toLowerCase().replace(/^www\./, "");
+  const id = project.id ?? domain.replace(/[^a-z0-9]+/g, "-");
+  if (projectIds.has(id) || projectDomains.has(domain)) throw new Error(`Duplicate project destination: ${project.liveDemoUrl}`);
+  projectIds.add(id);
+  projectDomains.add(domain);
+
   const isImprovement = project.category === "development-improvements";
   const isPortfolio = project.category === "portfolio";
 
   return {
     ...project,
+    id,
     image: imageFor(imageFile),
     siteType: project.siteType ?? (isPortfolio ? "Portfolio Website" : "Ecommerce"),
     role: project.role ?? (

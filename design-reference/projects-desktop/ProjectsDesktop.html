@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All 51 Projects — CZ Pixel | Omar Yousef</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101010',
+        'on-surface': '#F5F5F5',
+        'surface-alt': '#181818',
+        'surface-elevated': '#202020',
+        'on-surface-muted': '#B5B5B5',
+        'primary': '#43D9C4',
+        'on-primary': '#101010',
+        'secondary': '#202020',
+        'on-secondary': '#F5F5F5',
+        'accent-dim': '#1A3834',
+        'on-accent-dim': '#43D9C4',
+        'outline': '#303030',
+        'outline-strong': '#4A4A4A',
+        'success': '#43D9C4',
+        'on-success': '#101010',
+        'error': '#FF5A5F',
+        'on-error': '#101010',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '90px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['36px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY HEADER (Shared Shell) -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline">
+      <div class="max-w-[1344px] mx-auto px-12 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../home-desktop/HomepageDesktop.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="font-headline text-headline-md tracking-wider uppercase leading-none">
+            <span class="text-on-surface">OMAR</span> <span class="text-primary">YOUSEF</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="../home-desktop/HomepageDesktop.html#work" class="font-label text-label-lg text-primary">Work</a>
+          <a href="../home-desktop/HomepageDesktop.html#about" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">About</a>
+          <a href="../home-desktop/HomepageDesktop.html#experience" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">Experience</a>
+          <a href="../home-desktop/HomepageDesktop.html#services" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">Services</a>
+          <a href="../home-desktop/HomepageDesktop.html#process" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">Process</a>
+          <a href="../home-desktop/HomepageDesktop.html#contact" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="https://czpixel.vercel.app/CV-Omar-Yousef.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-11 bg-surface-elevated text-on-surface border border-outline px-gutter-md rounded font-label text-label-md whitespace-nowrap transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span>Download CV</span>
+          </a>
+          <a href="../home-desktop/HomepageDesktop.html#contact" class="inline-flex items-center justify-center gap-gutter-sm h-11 bg-primary text-on-primary px-gutter-lg rounded font-label text-label-lg whitespace-nowrap transition-colors duration-state-change hover:opacity-90">
+            <span>Start a Project</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- ARCHIVE HEADER -->
+      <section class="bg-surface border-b border-outline">
+        <div class="max-w-[1344px] mx-auto px-12 py-section-sm flex items-end justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../home-desktop/HomepageDesktop.html" class="inline-flex items-center gap-1.5 font-label text-label-md uppercase text-on-surface-muted hover:text-primary w-fit">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>Back to Homepage</span>
+            </a>
+            <h1 class="font-display text-display-lg uppercase text-on-surface">
+              ALL <span class="text-primary">51 PROJECTS</span> ARCHIVE.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-2xl">
+              Websites and online stores built and improved across industries. Filter separately by platform and role — every project remains accessible.
+            </p>
+          </div>
+          <div class="bg-surface-elevated border border-outline rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-lg shrink-0">
+            <div>
+              <span class="font-headline text-headline-md text-primary tabular-nums block leading-none">51</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Total Projects</span>
+            </div>
+            <div class="w-px h-10 bg-outline"></div>
+            <div>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums block leading-none">41 / 10</span>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Full Build / Improvements</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTER BAR -->
+      <section class="bg-surface-alt border-b border-outline sticky top-20 z-40">
+        <div class="max-w-[1344px] mx-auto px-12 py-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+            <!-- Platform / Category Controls -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Platform / Category</span>
+              <div id="platform-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by platform"></div>
+            </div>
+
+            <!-- Role Controls -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Role</span>
+              <div id="role-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by role"></div>
+            </div>
+          </div>
+
+          <!-- Active Summary & Count -->
+          <div class="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span id="result-count" class="font-label text-label-md text-on-surface tabular-nums">Showing 1–12 of 51 projects</span>
+              <div id="active-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
+            </div>
+            <button id="reset-filters-btn" type="button" class="font-label text-label-md uppercase text-primary hover:underline hidden">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECT GRID + PAGINATION / LOAD MORE -->
+      <section class="bg-surface">
+        <div class="max-w-[1344px] mx-auto px-12 py-section-sm flex flex-col gap-gutter-xl">
+          <div id="projects-grid" class="grid grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+          <!-- Empty Results State -->
+          <div id="empty-state" class="hidden bg-surface-elevated border border-outline rounded-md p-section-sm flex flex-col items-center text-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[40px]" aria-hidden="true">filter_alt_off</span>
+            <h2 class="font-headline text-headline-md uppercase text-on-surface">No Matching Projects</h2>
+            <p class="font-body text-body-md text-on-surface-muted max-w-md">No projects match the current platform and role combination. Clear your active filters to browse all 51 projects.</p>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-3 rounded font-label text-label-lg">Show All 51 Projects</button>
+          </div>
+
+          <!-- Pagination / Load More -->
+          <div id="pagination-bar" class="flex items-center justify-between pt-gutter-md border-t border-outline">
+            <span id="pagination-status" class="font-body text-body-sm text-on-surface-muted tabular-nums"></span>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="load-more-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-gutter-lg py-3 rounded font-label text-label-lg hover:opacity-90">
+                <span>Load More Projects</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (Shared Shell) -->
+    <footer class="bg-surface-alt border-t border-outline">
+      <div class="max-w-[1344px] mx-auto px-12 py-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <a href="../home-desktop/HomepageDesktop.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="font-headline text-headline-md tracking-wider uppercase leading-none">
+            <span class="text-on-surface">OMAR</span> <span class="text-primary">YOUSEF</span>
+          </span>
+        </a>
+        <span class="font-body text-body-sm text-on-surface-muted text-center">Copyright 2026 Omar Yousef. All rights reserved.</span>
+        <div class="flex items-center gap-gutter-lg shrink-0">
+          <a href="../home-desktop/HomepageDesktop.html" class="font-label text-label-md text-on-surface-muted hover:text-primary">Homepage</a>
+          <a href="https://wa.me/201141214658" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-primary">WhatsApp: +20 114 121 4658</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    var PROJECTS = [
+      { name: "KGS Hospital", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "CZ Pixel Project", desc: "Complete WordPress website development from planning to launch, including structure, responsive implementation, and speed optimization.", url: "https://kgs-egy.com/", img: "../../images/projects/kgs-hospital.jpg" },
+      { name: "Abu Rwes", platform: "Shopify", category: "Shopify", role: "Development & Improvements", context: "CZ Pixel Project", desc: "Shopify store customization and theme development, rebuilding sections, improving user experience, and preparing for conversion.", url: "https://urwes.com/", img: "../../images/projects/abu-rwes.jpg" },
+      { name: "Ziara Online", platform: "Shopify", category: "Shopify", role: "Development & Improvements", context: "CZ Pixel Project", desc: "Shopify theme optimization project focused on improving performance, fixing theme issues, and enhancing the shopping experience.", url: "https://ziaraonline.com/", img: "../../images/projects/ziara-online.jpg" },
+      { name: "Kaza Moda", platform: "Shopify", category: "Shopify", role: "Development & Improvements", context: "CZ Pixel Project", desc: "Shopify theme troubleshooting and customization, resolving header and footer issues and improving the storefront experience.", url: "https://kazamoda.com/", img: "../../images/projects/kaza-moda.jpg" },
+      { name: "Aro Beauty", platform: "Shopify", category: "Shopify", role: "Full Build", context: "CZ Pixel Project", desc: "A Shopify beauty and hair-care store with clean product collections and mobile-friendly shopping flows.", url: "https://arobeauty.site/", img: "" },
+      { name: "Safisra", platform: "Shopify", category: "Shopify", role: "Full Build", context: "CZ Pixel Project", desc: "A Shopify store for modest fashion and lifestyle products with structured collection discovery.", url: "https://safisra.co.uk/", img: "" },
+      { name: "Homers EG", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Direct Freelance Project", desc: "A fashion storefront with a dark, product-led presentation, organized category browsing, and a focused mobile shopping flow.", url: "https://homers-eg.com/", img: "../../images/projects/homers-eg.jpg" },
+      { name: "TheFit Wear", platform: "Shopify", category: "Shopify", role: "Development & Improvements", context: "Trendscape Agency", desc: "A sportswear store with clear collection browsing, prominent product imagery, and responsive purchase journeys.", url: "https://thefit-wear.com/", img: "" },
+      { name: "Oree Fragrances", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A fragrance store organized around scent collections, premium product visuals, and straightforward product discovery.", url: "https://oreefragrances.com/", img: "../../images/projects/oree-fragrances.jpg" },
+      { name: "Allure Jewellery EG", platform: "Shopify", category: "Shopify", role: "Development & Improvements", context: "Trendscape Agency", desc: "A jewelry storefront that gives product photography room to lead while keeping collections and shopping actions easy to scan.", url: "https://allurejewelleryeg.com/", img: "" },
+      { name: "Asrar EG", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Trendscape Agency", desc: "An apparel storefront with clear promotional areas, accessible product categories, and consistent shopping content.", url: "https://asrar-eg.com/", img: "" },
+      { name: "Ayah Official", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Development & Improvements", context: "Trendscape Agency", desc: "A women’s fashion store that balances campaign imagery with simple collection paths and mobile-friendly product presentation.", url: "https://ayah-offical.com/", img: "../../images/projects/ayah-official.jpg" },
+      { name: "Ayn The Label", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A contemporary fashion storefront with editorial visuals, restrained typography, and a clean path from collection to product.", url: "https://aynthelabel.com/", img: "../../images/projects/ayn-the-label.jpg" },
+      { name: "Bloom Care EG", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Development & Improvements", context: "Trendscape Agency", desc: "A beauty and personal-care store with organized product categories, offer visibility, and a comfortable mobile catalog.", url: "https://bloomcareeg.com/", img: "" },
+      { name: "Casa Tierra Home", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A home-decor storefront presenting furniture and accessories through warm imagery and responsive product pages.", url: "https://casatierra-home.com/", img: "../../images/projects/casatierra-live.jpg" },
+      { name: "Dicci Cairo", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A fashion retail site with bold merchandising areas, simple category discovery, and product cards designed for quick scanning.", url: "https://dicci-cairo.com/", img: "" },
+      { name: "El Ghonemy Coffee", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A coffee storefront that organizes blends and products clearly while supporting brand storytelling and mobile purchasing.", url: "https://elghonemycoffee.com/", img: "../../images/projects/elghonemy-live.jpg" },
+      { name: "Freya Boutiques", platform: "Shopify", category: "Shopify", role: "Development & Improvements", context: "Trendscape Agency", desc: "A boutique fashion store with polished collection imagery, concise merchandising, and straightforward responsive shopping paths.", url: "https://freyaboutiques.com/", img: "" },
+      { name: "Harmony Furnishing Home", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A furnishing store that presents room-focused collections, detailed product imagery, and an orderly responsive catalog.", url: "https://harmonyfurnishinghome.com/", img: "" },
+      { name: "Heelex Store", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A retail storefront with concise promotional content, organized categories, and practical shopping patterns for touch devices.", url: "https://heelex.store/", img: "" },
+      { name: "Lahmawy", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A food e-commerce website with direct product categories, prominent ordering information, and responsive local-market presentation.", url: "https://lahmawy.com/", img: "" },
+      { name: "LM Gallery", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A design-led online shop with visual collection browsing, balanced product grids, and a clear interface across viewports.", url: "https://lm-gallery.com/", img: "" },
+      { name: "Nouri Chicken", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A food brand storefront that combines menu-style product browsing, clear offers, and accessible ordering content.", url: "https://nouri-chicken.com/", img: "" },
+      { name: "Olvya EG", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A lifestyle shop with a light product-first layout, well-spaced collection sections, and simple responsive browsing.", url: "https://olvya-eg.com/", img: "" },
+      { name: "Piercing Jasmine", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A jewelry and piercing store with category-focused navigation, close-up product imagery, and compact mobile shopping flows.", url: "https://piercingjasmine.com/", img: "" },
+      { name: "Posh Cosmetics", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A cosmetics marketplace with prominent brand offers, scannable product groupings, and structured browsing for large catalogs.", url: "https://posh-cosmetics.com/", img: "" },
+      { name: "Puffy & Fluffy", platform: "Shopify", category: "Shopify", role: "Full Build", context: "Trendscape Agency", desc: "A playful retail store with bright collection presentation, clear product cards, and an uncomplicated mobile experience.", url: "https://puffyandfluffy.com/", img: "" },
+      { name: "Retro Furniture", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A furniture catalog that uses room imagery, structured collections, and responsive product pages to present a wide range.", url: "https://retro-furniture.net/", img: "" },
+      { name: "Saint Giza", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Development & Improvements", context: "Trendscape Agency", desc: "A streetwear storefront with bold campaign artwork, direct collection entry points, and a concise mobile shopping structure.", url: "https://saintgiza.com/", img: "" },
+      { name: "Simple By Dina Mostafa", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Development & Improvements", context: "Trendscape Agency", desc: "A fashion store built around understated styling, curated collections, and clear product presentation across devices.", url: "https://simple-by-dinamostafa.com/", img: "" },
+      { name: "Sora Beauty Store", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A beauty retailer with well-defined product categories, promotion areas, and mobile-friendly catalog navigation.", url: "https://sorabeautystore.com/", img: "" },
+      { name: "Squeeze Korean Cosmetics", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Development & Improvements", context: "Trendscape Agency", desc: "A Korean beauty store with organized skincare categories, clear brand visuals, and touch-friendly product discovery.", url: "https://squeezekoreancosmetics.com/", img: "" },
+      { name: "Youurra", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Trendscape Agency", desc: "A contemporary clothing store with bold campaign sections, accessible categories, and responsive product merchandising.", url: "https://youurra.com/", img: "" },
+      { name: "Zadeen", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A modern WooCommerce fashion store developed with a clean shopping experience, responsive product presentation, and smooth navigation.", url: "https://zadeen.com/", img: "../../images/projects/zadeen.png" },
+      { name: "Sevenske", platform: "WordPress / WooCommerce", category: "WordPress/WooCommerce", role: "Full Build", context: "Direct Freelance Project", desc: "A responsive WooCommerce store for perfumes, fashion, shoes, and bags, built with clear category navigation.", url: "https://sevenske.com/", img: "../../images/projects/sevenske-live.jpg" },
+      { name: "SquaresDev", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Tawasol365", desc: "A software company website with a clear service hierarchy, technical positioning, and responsive paths to key business content.", url: "https://squaresdev.com/", img: "" },
+      { name: "Tactful AI", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Direct Freelance Project", desc: "A technology website presenting AI customer-experience products through structured content and clear calls to action.", url: "https://tactful.ai/", img: "../../images/projects/tactful-ai.jpg" },
+      { name: "Debo Photography", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A photography portfolio with image-led case studies, restrained navigation, and a simple structure keeping the work central.", url: "https://debophotography.com/", img: "" },
+      { name: "Eagle Architects", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "An architecture portfolio with organized project content, spacious imagery, and a responsive structure for browsing work.", url: "https://eagle-architectss.com/", img: "" },
+      { name: "Explore Cars Rental", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A vehicle-rental website with a scannable fleet presentation, service information, and direct enquiry paths across devices.", url: "https://explorecarsrental.com/", img: "" },
+      { name: "Harmony By Aya", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A personal brand and service website with calm visual styling, organized offerings, and a readable responsive page flow.", url: "https://harmonybyaya.com/", img: "" },
+      { name: "Hossam Antikka", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A creative portfolio that presents selected work and services through image-rich sections and straightforward navigation.", url: "https://hossam-antikka.com/", img: "" },
+      { name: "JD Express EG", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A logistics company website with clearly grouped shipping services, business information, and accessible contact routes.", url: "https://jdexpress-eg.com/", img: "" },
+      { name: "Loc & More", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Direct Freelance Project", desc: "A localization company website organizing language services, industries, and subject expertise into clear responsive sections.", url: "https://locandmore.com/", img: "../../images/projects/loc-and-more.jpg" },
+      { name: "Loc & Play", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Direct Freelance Project", desc: "A gaming-localization website with specialized service content, focused industry messaging, and energetic visual presentation.", url: "https://locandplay.com/", img: "" },
+      { name: "Palmeras Hotel", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A hospitality website presenting rooms, amenities, and destination content through inviting imagery and responsive blocks.", url: "https://palmeras-hotel.com/", img: "../../images/projects/palmeras-live.jpg" },
+      { name: "Tawasol 365", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Tawasol365", desc: "A technology and marketing company website with structured solution areas, company information, and clear contact pathways.", url: "https://tawasol365.com/", img: "" },
+      { name: "Trendscape Agency", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A marketing agency portfolio with distinctive brand typography, service positioning, and project-led visual storytelling.", url: "https://trendscape-agency.com/", img: "" },
+      { name: "Trendscape Studio", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A creative studio site combining portfolio imagery, compact service content, and an editorial responsive layout.", url: "https://trendscapestudio.com/", img: "" },
+      { name: "Ventures Business Academy", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Tawasol365", desc: "A business education website organizing programs, learning information, and academy content into clear responsive pages.", url: "https://venturesbusinessacademy.com/", img: "" },
+      { name: "VTR Fitout", platform: "WordPress", category: "Portfolio Websites", role: "Full Build", context: "Trendscape Agency", desc: "A fit-out company portfolio presenting services and completed spaces through strong project imagery and concise content.", url: "https://vtrfitout.com/", img: "" }
+    ];
+
+    var state = { platform: "All", role: "All Roles", visible: 12 };
+    var PLATFORMS = ["All", "WordPress/WooCommerce", "Shopify", "Portfolio Websites"];
+    var ROLES = ["All Roles", "Full Build", "Development & Improvements"];
+
+    function countPlatform(p) {
+      return p === "All" ? PROJECTS.length : PROJECTS.filter(function (x) { return x.category === p; }).length;
+    }
+    function countRole(r) {
+      return r === "All Roles" ? PROJECTS.length : PROJECTS.filter(function (x) { return x.role === r; }).length;
+    }
+
+    function renderFilters() {
+      var pf = document.getElementById("platform-filters");
+      pf.innerHTML = PLATFORMS.map(function (p) {
+        var active = state.platform === p;
+        var cls = active ? "bg-primary text-on-primary border-primary" : "bg-surface-elevated text-on-surface-muted border-outline hover:border-primary hover:text-on-surface";
+        return '<button type="button" data-platform="' + p + '" aria-pressed="' + active + '" class="px-3.5 py-2 rounded border font-label text-label-md transition-colors ' + cls + '">' + p + ' (' + countPlatform(p) + ')</button>';
+      }).join("");
+
+      var rf = document.getElementById("role-filters");
+      rf.innerHTML = ROLES.map(function (r) {
+        var active = state.role === r;
+        var cls = active ? "bg-primary text-on-primary border-primary" : "bg-surface-elevated text-on-surface-muted border-outline hover:border-primary hover:text-on-surface";
+        return '<button type="button" data-role="' + r + '" aria-pressed="' + active + '" class="px-3.5 py-2 rounded border font-label text-label-md transition-colors ' + cls + '">' + r + ' (' + countRole(r) + ')</button>';
+      }).join("");
+
+      pf.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.platform = btn.getAttribute("data-platform"); state.visible = 12; render(); });
+      });
+      rf.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () { state.role = btn.getAttribute("data-role"); state.visible = 12; render(); });
+      });
+    }
+
+    function render() {
+      renderFilters();
+      var filtered = PROJECTS.filter(function (p) {
+        var mP = state.platform === "All" || p.category === state.platform;
+        var mR = state.role === "All Roles" || p.role === state.role;
+        return mP && mR;
+      });
+
+      var slice = filtered.slice(0, state.visible);
+      var grid = document.getElementById("projects-grid");
+      var empty = document.getElementById("empty-state");
+      var pBar = document.getElementById("pagination-bar");
+      var resetBtn = document.getElementById("reset-filters-btn");
+      var chips = document.getElementById("active-chips");
+
+      var isFiltered = state.platform !== "All" || state.role !== "All Roles";
+      resetBtn.classList.toggle("hidden", !isFiltered);
+
+      chips.innerHTML = "";
+      if (state.platform !== "All") chips.innerHTML += '<span class="px-2.5 py-1 rounded-sm bg-accent-dim text-on-accent-dim font-label text-label-sm uppercase">' + state.platform + '</span>';
+      if (state.role !== "All Roles") chips.innerHTML += '<span class="px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline-strong text-on-surface font-label text-label-sm uppercase">' + state.role + '</span>';
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        pBar.classList.add("hidden");
+        document.getElementById("result-count").textContent = "0 projects match current filters";
+        return;
+      }
+
+      empty.classList.add("hidden");
+      pBar.classList.remove("hidden");
+      document.getElementById("result-count").textContent = "Showing 1–" + slice.length + " of " + filtered.length + " projects";
+      document.getElementById("pagination-status").textContent = "Displayed " + slice.length + " of " + filtered.length + " matching projects";
+      document.getElementById("load-more-btn").classList.toggle("hidden", slice.length >= filtered.length);
+
+      grid.innerHTML = slice.map(function (p) {
+        var domain = p.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        var media = p.img
+          ? '<img src="' + p.img + '" alt="' + p.name + ' preview" class="w-full h-full object-cover object-top" />'
+          : '<div class="w-full h-full bg-surface-alt flex flex-col items-center justify-center p-6 text-center gap-2"><span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">web</span><span class="font-label text-label-sm uppercase text-on-surface-muted">Screenshot Preview · ' + domain + '</span></div>';
+        var roleBadge = p.role === "Full Build"
+          ? '<span class="font-label text-label-sm uppercase px-2 py-0.5 rounded-sm bg-accent-dim text-on-accent-dim">Full Build</span>'
+          : '<span class="font-label text-label-sm uppercase px-2 py-0.5 rounded-sm bg-surface border border-outline-strong text-on-surface">Development &amp; Improvements</span>';
+
+        return '<article class="bg-surface-elevated border border-outline rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-card-hover hover:border-primary">' +
+          '<div>' +
+            '<div class="aspect-[16/10] w-full overflow-hidden bg-surface border-b border-outline">' + media + '</div>' +
+            '<div class="p-gutter-lg flex flex-col gap-gutter-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-label text-label-sm uppercase text-on-surface-muted">' + p.platform + '</span>' + roleBadge + '</div>' +
+              '<h2 class="font-title text-title-lg text-on-surface">' + p.name + '</h2>' +
+              '<p class="font-body text-body-sm text-on-surface-muted text-pretty">' + p.desc + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline flex items-center justify-between">' +
+            '<span class="font-body text-body-sm text-on-surface-muted">' + p.category + '</span>' +
+            '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline"><span>Visit Website</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span></a>' +
+          '</footer>' +
+        '</article>';
+      }).join("");
+    }
+
+    document.getElementById("load-more-btn").addEventListener("click", function () { state.visible += 12; render(); });
+    document.getElementById("reset-filters-btn").addEventListener("click", function () { state = { platform: "All", role: "All Roles", visible: 12 }; render(); });
+    document.getElementById("empty-reset-btn").addEventListener("click", function () { state = { platform: "All", role: "All Roles", visible: 12 }; render(); });
+    render();
+  </script>
+
+
+</body></html>

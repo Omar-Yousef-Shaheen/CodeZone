@@ -51,7 +51,7 @@ export const en = {
     metrics: [
       { value: "50+", label: "Websites Built & Improved" },
       { value: "30+", label: "Clients & Brands Supported" },
-      { value: "2+", label: "Years Of Experience" },
+      { value: "3+", label: "Years Of Experience" },
     ],
   },
   trustedBrands: {
