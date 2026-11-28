@@ -136,6 +136,7 @@ const projectSeeds: ProjectSeed[] = [
     "category": "wordpress-woocommerce",
     "platform": "WordPress / WooCommerce",
     "siteType": "Business Website",
+    "role": "Full Build",
     "inferMissingMetadata": false,
     "localizedPlatformLabel": {
       "en": "WordPress",
@@ -151,6 +152,7 @@ const projectSeeds: ProjectSeed[] = [
     "category": "shopify",
     "platform": "Shopify",
     "siteType": "Ecommerce",
+    "role": "Full Build",
     "inferMissingMetadata": false
   },
   {
@@ -162,6 +164,7 @@ const projectSeeds: ProjectSeed[] = [
     "category": "shopify",
     "platform": "Shopify",
     "siteType": "Ecommerce",
+    "role": "Full Build",
     "inferMissingMetadata": false
   },
   {
@@ -173,6 +176,7 @@ const projectSeeds: ProjectSeed[] = [
     "category": "wordpress-woocommerce",
     "platform": "WordPress / WooCommerce",
     "siteType": "Business Website",
+    "role": "Full Build",
     "inferMissingMetadata": false,
     "localizedPlatformLabel": {
       "en": "WordPress",

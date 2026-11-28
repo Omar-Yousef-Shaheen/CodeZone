@@ -30,8 +30,8 @@ type DragState = {
 };
 
 const getProjectsPerPage = () => {
-  if (typeof window === "undefined") return 3;
-  if (window.matchMedia("(min-width: 1024px)").matches) return 3;
+  if (typeof window === "undefined") return 4;
+  if (window.matchMedia("(min-width: 1024px)").matches) return 4;
   if (window.matchMedia("(min-width: 768px)").matches) return 2;
   return 1;
 };
